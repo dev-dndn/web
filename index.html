@@ -97,14 +97,12 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
 .pc h3{font-size:clamp(23px,2vw,29px);letter-spacing:-.045em;line-height:1.22;margin:10px 0 12px}
 .pc p{font-size:clamp(16px,1.25vw,18px);font-weight:500;line-height:1.55}
 .pc .tk{position:absolute;left:2px;right:2px;bottom:22px;font-size:15px;font-weight:600;color:var(--mute)}
-/* 흐름 띠(12/17, 사람 카드 자리) */
+/* 할 수 있는 일 — 따로 선 칸(12/17 흐름 띠 → 12/18 칸) */
 .fw{margin-top:var(--sp)}
 .fw h2{font-size:clamp(34px,5vw,72px);line-height:1.16}
-.fls{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto auto auto;column-gap:clamp(20px,2.2vw,36px);margin-top:clamp(48px,5vw,76px)}
-.fls .ln{position:absolute;left:20px;top:0;width:200vw;height:15px;overflow:visible}
-.fls .vl{display:none}
-.fl{position:relative;display:grid;grid-row:span 3;grid-template-rows:subgrid;padding-top:62px}
-.fl h3{font-size:clamp(30px,3.2vw,46px);margin:4px 0 12px}
+.fls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto auto auto;gap:clamp(14px,1.4vw,22px);margin-top:clamp(40px,4.4vw,64px)}
+.fl{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:clamp(20px,1.8vw,28px) clamp(18px,1.7vw,26px) clamp(20px,1.7vw,26px)}
+.fl h3{justify-self:start;font-size:clamp(30px,3vw,44px);line-height:1.05;margin:0 0 14px;background:linear-gradient(transparent 60%,var(--yel) 60%)}
 .fl p{font-size:clamp(16px,1.32vw,19px);font-weight:500}
 .fl .pr{margin-top:22px;padding-top:12px;border-top:2px solid var(--ink)}
 .fl .pr span{display:block;font-size:15px;font-weight:600;color:var(--mute)}
@@ -175,21 +173,17 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
  .pc:nth-child(-n+4){border-top:2px solid var(--ink)}
  .pc:nth-child(-n+2){border-top:0}
- .fls{grid-template-columns:1fr;grid-template-rows:none;padding-left:56px}
- .fls .ln{display:none}
- .fls .vl{display:block;position:absolute;left:12px;top:0;width:15px;height:100%}
- .fl{display:block;grid-row:auto;padding:0 0 44px}
- .fl:last-child{padding-bottom:0}
- .fl .nd{left:-56.5px;top:-2px}
- .fl h3{margin-top:0}
- .fl p{max-width:560px}
- .fl .pr{max-width:560px;margin-top:16px}
+ .fls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fl:last-child:nth-child(odd){grid-column:1/-1}
  .sg{grid-template-columns:1fr;row-gap:40px}
  .dw{width:min(calc(100% + var(--pad)),720px);justify-self:end}
  .lt{margin-left:0}
  .hn{display:none}
 }
 @media (max-width:760px){
+ .fls{grid-template-columns:1fr;grid-template-rows:none}
+ .fl{display:block;grid-row:auto}
+ .fl h3{display:inline-block}
  .nv a.m:not(:last-child){display:none}
  .nv .logo{width:132px}
  .hero h1{font-size:13vw}
@@ -256,8 +250,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
   </div>
   <div class="fw">
    <h2>화면부터 운영까지,<br>한 팀이 맡습니다.</h2>
-   <p class="lead">어느 단계에서 막혔든, 그 단계부터 이어받습니다.</p>
-   <ol class="fls"><svg class="ln" aria-hidden="true"><rect x="0" y="0" width="100%" height="100%" fill="#e8432c" filter="url(#ink)"/></svg><svg class="vl" aria-hidden="true"><rect x="0" y="0" width="100%" height="100%" fill="#e8432c" filter="url(#ink)"/></svg><li class="fl"><i class="nd" aria-hidden="true"></i><h3>화면</h3><p>앱·웹·홈페이지의 화면과 기능을 만듭니다.</p><p class="pr"><span>해 본 일</span><b>환자 앱·진료 웹·영상 뷰어</b></p></li><li class="fl"><i class="nd" aria-hidden="true"></i><h3>서버</h3><p>서버와 데이터 구조를 설계하고 직접 구축합니다.</p><p class="pr"><span>해 본 일</span><b>마미든든·마밋 서버 설계·구축</b></p></li><li class="fl"><i class="nd" aria-hidden="true"></i><h3>AI</h3><p>API 연동부터, AI를 직접 구성해 서버에 탑재하는 일까지 맡습니다.</p><p class="pr"><span>해 본 일</span><b>외부 연결 없는 병원 서버에 AI 탑재</b></p></li><li class="fl"><i class="nd" aria-hidden="true"></i><h3>출시</h3><p>서버 배포와 앱스토어·플레이스토어 출시를 맡습니다.</p><p class="pr"><span>해 본 일</span><b>우리 앱 2개 직접 출시</b></p></li><li class="fl"><i class="nd" aria-hidden="true"></i><h3>운영</h3><p>출시 뒤 유지보수와 반복 업무 자동화를 이어 갑니다.</p><p class="pr"><span>해 본 일</span><b>주문부터 출고 지시서까지 자동화</b></p></li></ol>
+   <p class="lead">분야마다 업체를 따로 두지 않아도, 한 팀 안에서 맞춰 만듭니다.</p>
+   <ol class="fls"><li class="fl"><h3>화면</h3><p>앱·웹·홈페이지의 화면과 기능을 만듭니다.</p><p class="pr"><span>사례</span><b>환자 앱⁠·⁠진료 웹⁠·⁠영상 뷰어</b></p></li><li class="fl"><h3>서버</h3><p>서버와 데이터 구조를 설계하고 직접 구축합니다.</p><p class="pr"><span>사례</span><b>마미든든⁠·⁠마밋 서버 설계⁠·⁠구축</b></p></li><li class="fl"><h3>AI</h3><p>API 연동부터, AI를 직접 구성해 서버에 탑재하는 일까지 맡습니다.</p><p class="pr"><span>사례</span><b>외부 연결 없는 병원 서버에 AI 탑재</b></p></li><li class="fl"><h3>출시</h3><p>서버 배포와 앱스토어·플레이스토어 출시를 맡습니다.</p><p class="pr"><span>사례</span><b>우리 앱 2개 직접 출시</b></p></li><li class="fl"><h3>운영</h3><p>출시 뒤 유지보수와 반복 업무 자동화를 이어 갑니다.</p><p class="pr"><span>사례</span><b>주문부터 출고 지시서까지 자동화</b></p></li></ol>
   </div>
   <div class="ai">
    <h2>모두가 AI를 말하는 지금,<br>저희는 AI를 운영한 지 3년이 넘었습니다.</h2>
